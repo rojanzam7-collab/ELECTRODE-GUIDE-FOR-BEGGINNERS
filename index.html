@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>ELECTRODE-GUIDE-FOR-BEGGINER</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrode Guide for Beginners</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #1a1a1a;
+      color: #f0f0f0;
+    }
+
+    /* 🔹 LOGO FIXED IN TOP-LEFT */
+    .logo {
+      position: fixed; /* stays in top-left even when scrolling */
+      top: 15px;
+      left: 15px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid #00aaff;
+      object-fit: cover;
+      box-shadow: 0 0 10px #00aaff;
+      z-index: 1001; /* keeps logo above everything */
+    }
+
+    header {
+      background-image: url('https://i.imgur.com/pMumJNW.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      padding: 80px 20px 60px;
+      text-align: center;
+      color: white;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background-color: #333;
+      border: 2px solid #ff6600;
+      padding: 20px;
+      width: 250px;
+      cursor: pointer;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #222;
+      padding: 30px;
+      border: 2px solid #00aaff;
+      border-radius: 10px;
+      z-index: 1000;
+      max-width: 400px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .popup h3 {
+      margin-top: 0;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 999;
+    }
+
+    .section {
+      padding: 40px 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #555;
+      padding: 10px;
+      text-align: left;
+    }
+
+    footer {
+      background-image: url('https://i.imgur.com/pMumJNW.jpg');
+      background-color: #111;
+      padding: 20px;
+      text-align: center;
+      font-size: 0.9em;
+    }
+
+    a {
+      color: #00aaff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🔹 CIRCULAR LOGO IN TOP-LEFT -->
+<img src="https://i.imgur.com/mk9KrZi.png" alt="Website Logo" class="logo">
+
+<header>
+  <h1>Welcome to the Electrode Guide for Beginners</h1>
+  <p class="intro">
+    Learn the basics of welding electrodes used in SMAW. This guide helps new welders understand which electrode to use, how to position the rod, and the right amperage to produce strong, clean welds.
+  </p>
+</header>
+
+<section class="grid">
+  <div class="card" onclick="showPopup('e6010')">E6010</div>
+  <div class="card" onclick="showPopup('e6011')">E6011</div>
+  <div class="card" onclick="showPopup('e6013')">E6013</div>
+  <div class="card" onclick="showPopup('e7018')">E7018</div>
+  <div class="card" onclick="showPopup('e7024')">E7024</div>
+  <div class="card" onclick="showPopup('e308')">E308L / E316L</div>
+</section>
+
+<div class="overlay" onclick="hidePopup()"></div>
+<div id="popup" class="popup"></div>
+
+<section class="section">
+  <h2>⚡ Safety Tips</h2>
+  <ul>
+    <li>Always wear PPE: gloves, helmet, apron.</li>
+    <li>Keep area dry and well-ventilated.</li>
+    <li>Check electrode type before welding.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>💡 Steel vs Stainless Electrodes</h2>
+  <table>
+    <tr><th>Feature</th><th>Steel Electrodes</th><th>Stainless Electrodes</th></tr>
+    <tr><td>Metal Type</td><td>Carbon, mild, low alloy</td><td>304, 308, 316 stainless</td></tr>
+    <tr><td>Current</td><td>AC/DC</td><td>AC/DC</td></tr>
+    <tr><td>Best Use</td><td>Structural, repair</td><td>Corrosion-resistant welding</td></tr>
+    <tr><td>Storage</td><td>Rod oven for E7018</td><td>Keep tools separate</td></tr>
+  </table>
+</section>
+
+<footer>
+  Created by Oliverio ZamRojan C. from 11 MATATAG, SMAW Beginner<br>
+  📧 <a href="mailto:rojanzam7@gmail.com">rojanzam7@gmail.com</a> | 📱 09948290432
+</footer>
+
+<script>
+  const electrodeData = {
+    e6010: {
+      title: "E6010 – Root Welding in Pipelines",
+      content: "Use: Deep penetration for root passes and pipelines.<br>Metal: Carbon steel.<br>Angle: 5°–15° push.<br>Current: DC only.<br>Amperage: 75–125A (3/32”), 110–165A (1/8”).<br>Tip: Use whipping motion for better control."
+    },
+    e6011: {
+      title: "E6011 – For Machines Without DC",
+      content: "Use: Works on AC or DC for dirty/rusty metals.<br>Metal: Mild steel.<br>Angle: 10°–15° push.<br>Amperage: 75–130A (3/32”), 100–165A (1/8”).<br>Tip: Great for outdoor repairs."
+    },
+    e6013: {
+      title: "E6013 – For Light Welding & Metalwork",
+      content: "Use: Light welding and general repairs.<br>Metal: Mild or low carbon steel.<br>Angle: 15°–20° drag/push.<br>Amperage: 40–90A (3/32”), 90–130A (1/8”).<br>Tip: Smooth welds, less spatter."
+    },
+    e7018: {
+      title: "E7018 – For Structural & Heavy Welding",
+      content: "Use: Critical structures and heavy fabrication.<br>Metal: Carbon and low alloy steel.<br>Angle: 10°–15° drag.<br>Amperage: 90–150A (3/32”), 120–180A (1/8”).<br>Tip: Keep rods dry to avoid porosity."
+    },
+    e7024: {
+      title: "E7024 – For Flat and Horizontal Welds",
+      content: "Use: Fast-fill for thick plates.<br>Metal: Carbon steel.<br>Angle: 5°–10° drag.<br>Amperage: 140–190A (1/8”), 200–250A (5/32”).<br>Tip: Best for long, flat welds."
+    },
+    e308: {
+      title: "E308L / E316L – For Stainless Steel",
+      content: "Use: Welding stainless steel.<br>Metal: 304, 308, 316 grades.<br>Angle: 10°–15° push/drag.<br>Amperage: 60–120A (3/32”), 90–150A (1/8”).<br>Tip: Avoid contamination between metals."
+    }
+  };
+
+  function showPopup(key) {
+    document.getElementById('popup').innerHTML =
+      `<h3>${electrodeData[key].title}</h3><p>${electrodeData[key].content}</p>`;
+    document.getElementById('popup').style.display = 'block';
+    document.querySelector('.overlay').style.display = 'block';
+  }
+
+  function hidePopup() {
+    document.getElementById('popup').style.display = 'none';
+    document.querySelector('.overlay').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
